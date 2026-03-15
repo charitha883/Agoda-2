@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fitness Gym</title>
+    <style>
+        :root {
+            --primary-color: #e44d26; /* Orange-red */
+            --secondary-color: #333; /* Dark gray */
+            --accent-color: #f7b731; /* Amber */
+            --text-color: #555;
+            --light-bg: #f8f8f8;
+            --dark-bg: #222;
+            --white: #fff;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(2 * var(--spacing-unit)) 0;
+        }
+
+        header {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: var(--spacing-unit) 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0; /* Override default container padding for header */
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: var(--spacing-unit) var(--spacing-unit) ;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: calc(1.5 * var(--spacing-unit));
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: var(--spacing-unit) 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-color);
+        }
+
+        /* Hero Section */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080/2c3e50/ffffff?text=Gym+Hero+Image') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 10rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        #home .hero-content {
+            max-width: 800px;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-unit);
+            color: var(--primary-color);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            margin-bottom: calc(2 * var(--spacing-unit));
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+            border-bottom: 1px solid #eee;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--white);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: calc(3 * var(--spacing-unit));
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+
+        /* Programs Section */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+            margin-top: calc(3 * var(--spacing-unit));
+        }
+
+        .program-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .program-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: var(--spacing-unit) 0;
+        }
+
+        .program-card p {
+            padding: 0 var(--spacing-unit) calc(1.5 * var(--spacing-unit));
+            color: var(--text-color);
+        }
+
+        /* Trainers Section */
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+        }
+
+        .trainer-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .trainer-card:hover {
+            transform: scale(1.03);
+        }
+
+        .trainer-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .trainer-card-content {
+            padding: calc(1.5 * var(--spacing-unit));
+        }
+
+        .trainer-card h3 {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer-card p {
+            color: var(--text-color);
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .trainer-card .social-links a {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .trainer-card .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Membership Plans Section */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+        }
+
+        .plan-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: calc(3 * var(--spacing-unit)) calc(2 * var(--spacing-unit));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .plan-card.popular {
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(var(--primary-color), 0.3);
+        }
+
+        .plan-card.popular::before {
+            content: 'Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 30px;
+            font-weight: bold;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+        }
+
+        .plan-card h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .plan-card .price {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .plan-card .price span {
+            font-size: 1.2rem;
+            font-weight: normal;
+            color: var(--text-color);
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: calc(2 * var(--spacing-unit));
+            text-align: left;
+        }
+
+        .plan-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            margin-right: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-unit);
+            margin-top: calc(2 * var(--spacing-unit));
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section & Forms */
+        #contact .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: calc(2 * var(--spacing-unit));
+            justify-content: center;
+        }
+
+        .contact-info, .contact-form-wrapper {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: calc(2 * var(--spacing-unit));
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3,
+        .contact-form-wrapper h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-unit);
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: var(--spacing-unit);
+            line-height: 1.8;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 0.8rem;
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+
+        .contact-info ul li {
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="tel"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: calc(2 * var(--spacing-unit)) 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer .social-links a {
+            color: var(--white);
+            margin: 0 0.8rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+        .my-4 {
+            margin-top: calc(2 * var(--spacing-unit));
+            margin-bottom: calc(2 * var(--spacing-unit));
+        }
+
+        /* Font Awesome (mocking, since I can't include external CSS/JS directly) */
+        /* In a real project, link to Font Awesome CDN:
+           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        */
+        .fab, .fas {
+            font-family: "Font Awesome 6 Free"; /* Placeholder, assume icons would load */
+            font-weight: 900;
+        }
+        .fa-facebook-f::before { content: "\f39e"; }
+        .fa-twitter::before { content: "\f099"; }
+        .fa-instagram::before { content: "\f16d"; }
+        .fa-envelope::before { content: "\f0e0"; }
+        .fa-phone::before { content: "\f095"; }
+        .fa-map-marker-alt::before { content: "\f3c5"; }
+        .fa-dumbbell::before { content: "\f623"; } /* example icon for program */
+        .fa-user-tie::before { content: "\f6e3"; } /* example icon for trainer */
+        .fa-dollar-sign::before { content: "\f155"; } /* example icon for membership */
+        .fa-images::before { content: "\f302"; } /* example icon for gallery */
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#home" class="logo">Elite Fitness</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#trainers">Trainers</a></li>
+                    <li><a href="#membership">Membership</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#login" class="btn btn-secondary">Login</a></li>
+                    <li><a href="#signup" class="btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="hero-content">
+                <h1>Achieve Your Fitness Goals with Elite Fitness</h1>
+                <p>Your journey to a healthier, stronger you starts here. We offer state-of-the-art facilities, expert trainers, and personalized programs.</p>
+                <a href="#membership" class="btn">Join Today</a>
+                <a href="#programs" class="btn btn-secondary">View Programs</a>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs">
+            <div class="container">
+                <h2>Our Programs</h2>
+                <p class="text-center">Discover a variety of programs designed to help you reach your peak performance.</p>
+                <div class="program-grid">
+                    <div class="program-card">
+                        <img src="https://via.placeholder.com/400x200/4CAF50/FFFFFF?text=Strength+Training" alt="Strength Training">
+                        <h3>Strength Training</h3>
+                        <p>Build muscle, increase strength, and transform your body with our comprehensive strength programs.</p>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://via.placeholder.com/400x200/2196F3/FFFFFF?text=Cardio+%26+Endurance" alt="Cardio & Endurance">
+                        <h3>Cardio & Endurance</h3>
+                        <p>Improve your stamina, boost cardiovascular health, and burn calories with our dynamic cardio workouts.</p>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://via.placeholder.com/400x200/FFC107/FFFFFF?text=Yoga+%26+Flexibility" alt="Yoga & Flexibility">
+                        <h3>Yoga & Flexibility</h3>
+                        <p>Enhance your flexibility, balance, and mental well-being through our calming and invigorating yoga classes.</p>
+                    </div>
+                    <div class="program-card">
+                        <img src="https://via.placeholder.com/400x200/9C27B0/FFFFFF?text=Personal+Training" alt="Personal Training">
+                        <h3>Personal Training</h3>
+                        <p>Get one-on-one guidance from our expert trainers for a customized fitness plan tailored to your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trainers Section -->
+        <section id="trainers">
+            <div class="container">
+                <h2>Meet Our Trainers</h2>
+                <p class="text-center">Our certified and experienced trainers are dedicated to helping you succeed.</p>
+                <div class="trainer-grid">
+                    <div class="trainer-card">
+                        <img src="https://via.placeholder.com/400x300/e91e63/FFFFFF?text=Trainer+Sarah" alt="Trainer Sarah Williams">
+                        <div class="trainer-card-content">
+                            <h3>Sarah Williams</h3>
+                            <p>Certified Strength & Conditioning Specialist with 10+ years experience.</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://via.placeholder.com/400x300/673AB7/FFFFFF?text=Trainer+Mike" alt="Trainer Mike Johnson">
+                        <div class="trainer-card-content">
+                            <h3>Mike Johnson</h3>
+                            <p>Endurance Coach & Marathon Runner. Specializes in cardiovascular fitness.</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <img src="https://via.placeholder.com/400x300/00BCD4/FFFFFF?text=Trainer+Emily" alt="Trainer Emily Davis">
+                        <div class="trainer-card-content">
+                            <h3>Emily Davis</h3>
+                            <p>Yoga Instructor & Pilates Expert. Focuses on flexibility and core strength.</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Plans Section -->
+        <section id="membership">
+            <div class="container">
+                <h2>Membership Plans</h2>
+                <p class="text-center">Choose the plan that's right for you and start your fitness journey today!</p>
+                <div class="plans-grid">
+                    <div class="plan-card">
+                        <h3>Basic</h3>
+                        <div class="price">$29<span>/month</span></div>
+                        <ul>
+                            <li>Access to Gym Floor</li>
+                            <li>Standard Equipment Usage</li>
+                            <li>Locker Room Access</li>
+                            <li>Free Wi-Fi</li>
+                            <li style="opacity: 0.6;">Limited Group Classes</li>
+                            <li style="opacity: 0.6;">No Personal Training</li>
+                        </ul>
+                        <a href="#signup" class="btn">Choose Plan</a>
+                    </div>
+                    <div class="plan-card popular">
+                        <h3>Premium</h3>
+                        <div class="price">$49<span>/month</span></div>
+                        <ul>
+                            <li>Access to Gym Floor</li>
+                            <li>All Equipment Usage</li>
+                            <li>All Group Classes</li>
+                            <li>Personalized Workout Plan</li>
+                            <li>Locker Room & Shower Access</li>
+                            <li>1 Free Personal Training Session</li>
+                        </ul>
+                        <a href="#signup" class="btn">Choose Plan</a>
+                    </div>
+                    <div class="plan-card">
+                        <h3>VIP</h3>
+                        <div class="price">$79<span>/month</span></div>
+                        <ul>
+                            <li>Full Gym Access (24/7)</li>
+                            <li>All Group Classes & Workshops</li>
+                            <li>Unlimited Personal Training</li>
+                            <li>Nutritional Guidance</li>
+                            <li>Towel Service</li>
+                            <li>Access to Spa & Sauna</li>
+                        </ul>
+                        <a href="#signup" class="btn">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <div class="container">
+                <h2>Our Gallery</h2>
+                <p class="text-center">Take a look at our state-of-the-art facilities and vibrant gym environment.</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/FF5722/FFFFFF?text=Gym+Floor" alt="Gym Floor">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/E91E63/FFFFFF?text=Cardio+Area" alt="Cardio Area">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/9C27B0/FFFFFF?text=Weightlifting" alt="Weightlifting Zone">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/3F51B5/FFFFFF?text=Yoga+Studio" alt="Yoga Studio">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/00BCD4/FFFFFF?text=Group+Class" alt="Group Class">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/600x400/4CAF50/FFFFFF?text=Personal+Training+Session" alt="Personal Training Session">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login">
+            <div class="container">
+                <h2>Login to Your Account</h2>
+                <div class="contact-form-wrapper">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Login</button>
+                    </form>
+                    <p class="text-center my-4">Don't have an account? <a href="#signup">Sign Up</a></p>
+                    <p id="loginMessage" class="text-center" style="color: red; margin-top: 1rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Section -->
+        <section id="signup">
+            <div class="container">
+                <h2>Register for Membership</h2>
+                <div class="contact-form-wrapper">
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" name="confirmPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="membershipPlan">Choose Membership Plan</label>
+                            <select id="membershipPlan" name="plan" required>
+                                <option value="">Select a Plan</option>
+                                <option value="basic">Basic ($29/month)</option>
+                                <option value="premium">Premium ($49/month)</option>
+                                <option value="vip">VIP ($79/month)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">I agree to the <a href="#" style="color: var(--primary-color);">Terms and Conditions</a></label>
+                        </div>
+                        <button type="submit" class="btn">Register</button>
+                    </form>
+                    <p class="text-center my-4">Already have an account? <a href="#login">Login</a></p>
+                    <p id="signupMessage" class="text-center" style="color: green; margin-top: 1rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fitness Ave, Gym City, GC 12345</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@elitefitness.com</li>
+                    </ul>
+                    <p>We're here to help! Feel free to reach out to us with any questions, comments, or concerns. Our team is available during business hours to assist you.</p>
+                </div>
+                <div class="contact-form-wrapper">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" name="subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                    <p id="contactMessageStatus" class="text-center" style="margin-top: 1rem;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Elite Fitness Gym. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Backend and Database Conceptualization (Comments only, not functional) ---
+        /*
+        // Database Schema (Conceptual - MongoDB-like or SQL-like representation)
+
+        // 1. Users Collection/Table
+        // Stores user authentication and profile information.
+        const UserSchema = {
+            _id: "uniqueUserId123",      // Primary Key
+            fullName: "John Doe",
+            email: "john.doe@example.com", // Unique index, used for login
+            passwordHash: "hashedPasswordString", // Stored securely
+            membershipPlan: "premium",  // References MembershipPlan.name or _id
+            registrationDate: "2023-10-27T10:00:00Z",
+            lastLogin: "2023-10-27T10:30:00Z",
+            role: "member",             // 'member', 'trainer', 'admin'
+            isActive: true
+        };
+
+        // 2. Trainers Collection/Table
+        // Stores trainer specific information.
+        const TrainerSchema = {
+            _id: "uniqueTrainerId456",
+            userId: "uniqueUserId123_for_trainer", // Foreign key to Users table if trainer is also a user
+            name: "Sarah Williams",
+            specialization: ["Strength Training", "Weight Loss"],
+            bio: "Experienced trainer with a passion for helping clients achieve their goals.",
+            imageUrl: "https://example.com/trainer_sarah.jpg", // For file upload
+            contactEmail: "sarah.w@elitefitness.com",
+            socialLinks: {
+                facebook: "https://fb.com/sarahw",
+                instagram: "https://instagram.com/sarahw_fitness"
+            }
+        };
+
+        // 3. Programs Collection/Table
+        // Stores details about different fitness programs.
+        const ProgramSchema = {
+            _id: "uniqueProgramId789",
+            name: "Strength Training",
+            description: "Build muscle and increase strength.",
+            imageUrl: "https://example.com/strength.jpg",
+            difficulty: "Intermediate", // 'Beginner', 'Intermediate', 'Advanced'
+            durationWeeks: 12
+        };
+
+        // 4. MembershipPlans Collection/Table
+        // Stores details of available membership plans.
+        const MembershipPlanSchema = {
+            _id: "uniquePlanId012",
+            name: "Premium", // 'Basic', 'Premium', 'VIP'
+            price: 49.00,
+            billingCycle: "monthly",
+            features: [
+                "Full Gym Access",
+                "All Group Classes",
+                "1 Personal Training Session"
+            ],
+            isActive: true
+        };
+
+        // 5. ContactMessages Collection/Table
+        // Stores messages sent via the contact form.
+        const ContactMessageSchema = {
+            _id: "uniqueMessageId345",
+            name: "Jane Smith",
+            email: "jane.smith@example.com",
+            subject: "Inquiry about personal training",
+            message: "I'd like to know more...",
+            timestamp: "2023-10-27T11:00:00Z",
+            isRead: false
+        };
+
+        // Authentication & API Routes (Conceptual - Node.js/Express-like representation)
+
+        // Base API URL (e.g., const API_BASE_URL = '/api';)
+
+        // 1. User Registration (Signup)
+        // Route: POST /api/auth/register
+        // Request Body: { fullName, email, password, membershipPlan }
+        // Logic:
+        //   - Validate input (email format, password strength, required fields).
+        //   - Check if email already exists in Users table.
+        //   - Hash the password using bcrypt or similar.
+        //   - Create a new user record in the Users table.
+        //   - Generate a JWT token for the new user.
+        //   - Respond with user data (excluding passwordHash) and token.
+
+        // 2. User Login
+        // Route: POST /api/auth/login
+        // Request Body: { email, password }
+        // Logic:
+        //   - Validate input.
+        //   - Find user by email in Users table.
+        //   - Compare provided password with stored passwordHash using bcrypt.
+        //   - If match, generate a JWT token.
+        //   - Respond with user data (excluding passwordHash) and token.
+
+        // 3. Protected Routes Example (e.g., Get User Profile)
+        // Route: GET /api/user/profile
+        // Authorization: Requires JWT token in 'Authorization: Bearer <token>' header.
+        // Logic:
+        //   - Middleware verifies JWT token.
+        //   - Decodes user ID from token.
+        //   - Fetches user data from Users table based on ID.
+        //   - Respond with user profile data.
+
+        // 4. Contact Form Submission
+        // Route: POST /api/contact
+        // Request Body: { name, email, subject, message }
+        // Logic:
+        //   - Validate input.
+        //   - Save message to ContactMessages table.
+        //   - Optionally send an email notification to admin.
+        //   - Respond with success message.
+
+        // File Upload (e.g., for Trainer images)
+        // Route: POST /api/upload/trainer-image
+        // Request Body: FormData with file
+        // Logic:
+        //   - Middleware for file upload (e.g., Multer in Node.js).
+        //   - Save file to cloud storage (AWS S3, Google Cloud Storage) or local server.
+        //   - Get URL of the uploaded file.
+        //   - Update Trainer record with the new imageUrl.
+        //   - Respond with the image URL.
+        */
+        // --- End of Backend and Database Conceptualization ---
+
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+                // Optional: Close mobile nav if applicable (not implemented here)
+            });
+        });
+
+        // Highlight active navigation link based on scroll position
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) { // Offset for header height
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mock Authentication Functions (Frontend only - no actual backend calls)
+
+        const loginMessage = document.getElementById('loginMessage');
+        const signupMessage = document.getElementById('signupMessage');
+        const contactMessageStatus = document.getElementById('contactMessageStatus');
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = this.elements.loginEmail.value;
+            const password = this.elements.loginPassword.value;
+
+            loginMessage.style.color = 'red';
+            loginMessage.textContent = `Attempting to log in user '${email}'... (Simulated)`;
+
+            // Simulate API call delay
+            setTimeout(() => {
+                if (email === "test@example.com" && password === "password123") {
+                    loginMessage.style.color = 'green';
+                    loginMessage.textContent = 'Login successful! Redirecting... (Simulated)';
+                    console.log(`[Frontend] Simulated Login: User '${email}' logged in.`);
+                    // In a real app, you'd store the token, redirect, etc.
+                } else {
+                    loginMessage.style.color = 'red';
+                    loginMessage.textContent = 'Login failed. Invalid credentials. (Simulated)';
+                    console.error(`[Frontend] Simulated Login: Failed for '${email}'.`);
+                }
+            }, 1500);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const fullName = this.elements.signupName.value;
+            const email = this.elements.signupEmail.value;
+            const password = this.elements.signupPassword.value;
+            const confirmPassword = this.elements.signupConfirmPassword.value;
+            const membershipPlan = this.elements.membershipPlan.value;
+            const termsAgreed = this.elements.terms.checked;
+
+            if (password !== confirmPassword) {
+                signupMessage.style.color = 'red';
+                signupMessage.textContent = 'Passwords do not match.';
+                return;
+            }
+            if (!termsAgreed) {
+                signupMessage.style.color = 'red';
+                signupMessage.textContent = 'You must agree to the Terms and Conditions.';
+                return;
+            }
+
+            signupMessage.style.color = 'green';
+            signupMessage.textContent = `Registering user '${email}' with plan '${membershipPlan}'... (Simulated)`;
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real application, this would send data to a backend '/api/auth/register' endpoint.
+                // The backend would handle password hashing, saving to DB, and generating a token.
+                console.log(`[Frontend] Simulated Signup Request:
+                    Full Name: ${fullName}
+                    Email: ${email}
+                    Password: ${password} (would be hashed by backend)
+                    Membership Plan: ${membershipPlan}`);
+
+                signupMessage.style.color = 'green';
+                signupMessage.textContent = 'Registration successful! Please login. (Simulated)';
+                this.reset(); // Clear the form
+                // In a real app, might redirect to login page or show a success modal.
+            }, 2000);
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = this.elements.contactName.value;
+            const email = this.elements.contactEmail.value;
+            const subject = this.elements.contactSubject.value;
+            const message = this.elements.contactMessage.value;
+
+            contactMessageStatus.style.color = 'black';
+            contactMessageStatus.textContent = `Sending message from ${name}... (Simulated)`;
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real application, this would send data to a backend '/api/contact' endpoint.
+                // The backend would save the message to the database and potentially notify administrators.
+                console.log(`[Frontend] Simulated Contact Form Submission:
+                    Name: ${name}
+                    Email: ${email}
+                    Subject: ${subject}
+                    Message: ${message}`);
+
+                contactMessageStatus.style.color = 'green';
+                contactMessageStatus.textContent = 'Your message has been sent successfully! (Simulated)';
+                this.reset(); // Clear the form
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

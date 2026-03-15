@@ -1,0 +1,491 @@
+:root {
+            --primary-color: #e44d26; /* Orange-red */
+            --secondary-color: #333; /* Dark gray */
+            --accent-color: #f7b731; /* Amber */
+            --text-color: #555;
+            --light-bg: #f8f8f8;
+            --dark-bg: #222;
+            --white: #fff;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(2 * var(--spacing-unit)) 0;
+        }
+
+        header {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: var(--spacing-unit) 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0; /* Override default container padding for header */
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: var(--spacing-unit) var(--spacing-unit) ;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: calc(1.5 * var(--spacing-unit));
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: var(--spacing-unit) 0;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-color);
+        }
+
+        /* Hero Section */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080/2c3e50/ffffff?text=Gym+Hero+Image') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 10rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        #home .hero-content {
+            max-width: 800px;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-unit);
+            color: var(--primary-color);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            margin-bottom: calc(2 * var(--spacing-unit));
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+            border-bottom: 1px solid #eee;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--white);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: calc(3 * var(--spacing-unit));
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+        }
+
+        /* Programs Section */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+            margin-top: calc(3 * var(--spacing-unit));
+        }
+
+        .program-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .program-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: var(--spacing-unit) 0;
+        }
+
+        .program-card p {
+            padding: 0 var(--spacing-unit) calc(1.5 * var(--spacing-unit));
+            color: var(--text-color);
+        }
+
+        /* Trainers Section */
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+        }
+
+        .trainer-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .trainer-card:hover {
+            transform: scale(1.03);
+        }
+
+        .trainer-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .trainer-card-content {
+            padding: calc(1.5 * var(--spacing-unit));
+        }
+
+        .trainer-card h3 {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer-card p {
+            color: var(--text-color);
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .trainer-card .social-links a {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .trainer-card .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Membership Plans Section */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: calc(2 * var(--spacing-unit));
+        }
+
+        .plan-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: calc(3 * var(--spacing-unit)) calc(2 * var(--spacing-unit));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .plan-card.popular {
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(var(--primary-color), 0.3);
+        }
+
+        .plan-card.popular::before {
+            content: 'Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 30px;
+            font-weight: bold;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+        }
+
+        .plan-card h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .plan-card .price {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .plan-card .price span {
+            font-size: 1.2rem;
+            font-weight: normal;
+            color: var(--text-color);
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: calc(2 * var(--spacing-unit));
+            text-align: left;
+        }
+
+        .plan-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            margin-right: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-unit);
+            margin-top: calc(2 * var(--spacing-unit));
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact Section & Forms */
+        #contact .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: calc(2 * var(--spacing-unit));
+            justify-content: center;
+        }
+
+        .contact-info, .contact-form-wrapper {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: calc(2 * var(--spacing-unit));
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3,
+        .contact-form-wrapper h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-unit);
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: var(--spacing-unit);
+            line-height: 1.8;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 0.8rem;
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+
+        .contact-info ul li {
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group input[type="tel"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: calc(2 * var(--spacing-unit)) 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer .social-links a {
+            color: var(--white);
+            margin: 0 0.8rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+        .my-4 {
+            margin-top: calc(2 * var(--spacing-unit));
+            margin-bottom: calc(2 * var(--spacing-unit));
+        }
+
+        /* Font Awesome (mocking, since I can't include external CSS/JS directly) */
+        /* In a real project, link to Font Awesome CDN:
+           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        */
+        .fab, .fas {
+            font-family: "Font Awesome 6 Free"; /* Placeholder, assume icons would load */
+            font-weight: 900;
+        }
+        .fa-facebook-f::before { content: "\f39e"; }
+        .fa-twitter::before { content: "\f099"; }
+        .fa-instagram::before { content: "\f16d"; }
+        .fa-envelope::before { content: "\f0e0"; }
+        .fa-phone::before { content: "\f095"; }
+        .fa-map-marker-alt::before { content: "\f3c5"; }
+        .fa-dumbbell::before { content: "\f623"; } /* example icon for program */
+        .fa-user-tie::before { content: "\f6e3"; } /* example icon for trainer */
+        .fa-dollar-sign::before { content: "\f155"; } /* example icon for membership */
+        .fa-images::before { content: "\f302"; } /* example icon for gallery */
